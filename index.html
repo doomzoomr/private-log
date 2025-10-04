@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PRIVATE LOG</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: "Comic Sans MS", "Courier New", Verdana, sans-serif;
+            background: url("https://wallpapers.com/images/hd/1080p-red-and-black-background-tu1bjoyuhae8jf7x.jpg") repeat;
+            color: #ff0000;
+            cursor: help;
+        }
+
+        /* wrapper box */
+        .wrap {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 10px;
+            border: 6px ridge #ff0000;
+            background: #000;
+        }
+
+        /* header/title */
+        header {
+            text-align: center;
+            border-bottom: 4px double #ff0000;
+            padding-bottom: 6px;
+        }
+        h1 {
+            font-family: Impact, sans-serif;
+            font-size: 60px;
+            color: #ff0000;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px #000, 0 0 8px #ff0000;
+            margin: 5px 0;
+            animation: blink 0.8s step-start infinite;
+        }
+        .site-sub {
+            font-size: 14px;
+            color: yellow;
+            margin-top: 4px;
+            font-weight: bold;
+        }
+
+        /* blinking */
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* marquee box */
+        .marquee-box {
+            border: 3px solid #ff0000;
+            background: #111;
+            margin: 10px 0;
+            padding: 4px;
+        }
+        .marquee {
+            font-weight: bold;
+            color: lime;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        /* nav */
+        nav {
+            margin: 15px 0;
+            text-align: center;
+        }
+        nav button {
+            font-size: 14px;
+            font-weight: bold;
+            font-family: "Courier New", monospace;
+            background: #111;
+            color: #fff;
+            border: 3px outset #ff0000;
+            padding: 5px 10px;
+            margin: 2px;
+            cursor: pointer;
+        }
+        nav button:hover {
+            background: #ff0000;
+            color: #000;
+        }
+
+        /* posts */
+        .posts {
+            margin-top: 15px;
+        }
+        .post {
+            border-bottom: 3px dashed #ff0000;
+            padding: 12px;
+            margin: 10px 0;
+            color: #fff;
+        }
+        .post h3 {
+            margin: 0 0 6px 0;
+            color: yellow;
+            font-size: 22px;
+            text-shadow: 1px 1px #000;
+        }
+        .meta {
+            font-size: 12px;
+            color: #ff9999;
+            margin-bottom: 6px;
+        }
+        .post p {
+            color: #eee;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* admin panel */
+        .admin-panel {
+            background: #000;
+            border: 4px groove #660000;
+            padding: 10px;
+            margin: 14px 0;
+            display: none;
+            color: #fff;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            color: #ff9999;
+            margin-top: 6px;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 6px;
+            border: 2px inset #333;
+            background: #111;
+            color: #fff;
+            font-family: "Courier New", monospace;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .btn {
+            display: inline-block;
+            padding: 6px 12px;
+            border: 3px outset #ff0000;
+            background: #111;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .btn:hover {
+            background: #ff0000;
+            color: #000;
+        }
+
+        /* guestbook */
+        .guestbook {
+            border: 4px solid lime;
+            background: #111;
+            padding: 10px;
+            margin-top: 20px;
+            color: #fff;
+        }
+        .guest-list {
+            max-height: 260px;
+            overflow-y: auto;
+            border-top: 2px dashed #ff0000;
+            margin-top: 8px;
+        }
+        .guest-entry {
+            border-bottom: 1px dotted #ff0000;
+            padding: 6px 0;
+        }
+        .guest-entry .by {
+            font-size: 12px;
+            color: yellow;
+            margin-bottom: 3px;
+        }
+
+        /* counter */
+        .counter-wrap {
+            margin: 12px 0;
+            font-family: "Courier New", monospace;
+            font-size: 14px;
+            color: lime;
+            text-align: right;
+        }
+        .counter-canvas {
+            border: 3px inset #ff0000;
+            background: #000;
+        }
+
+        /* footer */
+        footer {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #888;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            text-align: center;
+        }
+        footer a {
+            color: cyan;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: magenta;
+        }
+
+        /* gif separators */
+        .gif-sep {
+            margin: 12px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <h1>PRIVATE LOG</h1>
+        <div class="site-sub">web 1.0 underground</div>
+        <img src="https://media.tenor.com/jKGK2mCpXFkAAAAj/transparent-blood-dripping-gif-blood.gif" class="gif-sep" alt="blood drip" />
+        <div class="counter-wrap">
+            <canvas id="counterCanvas" class="counter-canvas" width="160" height="36"></canvas>
+        </div>
+        <div style="font-size:11px; color:#ffbdbd; margin-top:6px;">last updated: <span id="lastUpdated">—</span></div>
+    </header>
+
+    <div class="marquee-box">
+        <marquee behavior="scroll" direction="left" scrollamount="6">
+            === livefeed: static • glitches • whispers === welcome guest • read only ===
+        </marquee>
+    </div>
+
+    <nav>
+        <button id="loginBtn">creator login</button>
+        <button id="newPostBtn">new entry</button>
+        <button id="viewAllBtn">view all</button>
+        <button id="clearLocalBtn">clear local</button>
+    </nav>
+
+    <img src="https://media.tenor.com/jKGK2mCpXFkAAAAj/transparent-blood-dripping-gif-blood.gif" class="gif-sep" alt="blood drip" />
+
+    <section class="admin-panel" id="adminPanel">
+        <h2 style="margin-top:0;color:#ffbbbb">creator console</h2>
+        <label for="title">title</label>
+        <input id="title" type="text" maxlength="120">
+
+        <label for="body">body</label>
+        <textarea id="body"></textarea>
+
+        <label for="tags">tags</label>
+        <input id="tags" type="text">
+
+        <div>
+            <button class="btn" id="submitPost">publish</button>
+            <button class="btn" id="cancelPost">cancel</button>
+        </div>
+        <div id="postFeedback" style="margin-top:6px;color:#ffbaba"></div>
+    </section>
+
+    <section class="posts" id="posts">
+        <div class="post"><h3>no entries yet</h3><p>creator can add posts via login → new entry.</p></div>
+    </section>
+
+    <section class="guestbook" id="guestbook">
+        <h3 style="margin:0;color:#ffdede">guestbook</h3>
+        <p style="margin:6px 0 10px 0;color:#ffbfbf;font-size:13px;">Leave a short message. Keep it fictional / non-graphic.</p>
+
+        <div>
+            <label for="guestName">name</label>
+            <input id="guestName" type="text" maxlength="40">
+
+            <label for="guestMsg">message</label>
+            <textarea id="guestMsg" maxlength="400"></textarea>
+
+            <button class="btn" id="guestSubmit">sign guestbook</button>
+            <div id="guestFeedback" style="margin-top:6px;color:#ffbaba"></div>
+        </div>
+
+        <div style="margin-top:12px; font-size:13px; color:#ffbfbf;">Messages:</div>
+        <div class="guest-list" id="guestList"></div>
+        <div style="margin-top:8px;">
+            <button class="btn" id="clearGuests">clear guest messages</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    const PASSWORD = "DEATH";
+    const SITE_KEY = "shockboard_posts_v1";
+    const GUEST_KEY = "shockboard_guest_v1";
+    const VISITOR_KEY = "shockboard_visitors_v1";
+
+    const bannedPatterns = ["kill","murder","stab","gun","weapon","bomb","poison","plan to","how to","attack","cause harm","hide the body"];
+
+    function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+
+    function drawCounter(n){
+        const c=document.getElementById('counterCanvas'),ctx=c.getContext('2d');
+        ctx.clearRect(0,0,c.width,c.height);
+        const s=String(n).padStart(6,"0"); ctx.fillStyle="#020000";ctx.fillRect(0,0,c.width,c.height);
+        ctx.font="bold 18px monospace"; ctx.fillStyle="#ffdede";
+        for(let i=0;i<s.length;i++){ctx.fillText(s[i],10+i*22,26);}
+    }
+    function visitorIncrement(){let v=parseInt(localStorage.getItem(VISITOR_KEY)||"0",10)||0;v++;localStorage.setItem(VISITOR_KEY,v);drawCounter(v);}
+
+    function loadPosts(){return JSON.parse(localStorage.getItem(SITE_KEY)||"[]");}
+    function savePosts(p){localStorage.setItem(SITE_KEY,JSON.stringify(p));}
+    function renderPosts(){
+        const postsEl=document.getElementById('posts'); const posts=loadPosts();
+        if(!posts.length){postsEl.innerHTML="<div class='post'><h3>no entries yet</h3></div>";return;}
+        postsEl.innerHTML=''; posts.slice().reverse().forEach(p=>{
+            const div=document.createElement('div'); div.className='post';
+            div.innerHTML=`<h3>${escapeHtml(p.title)}</h3><div class="meta">${new Date(p.date).toLocaleString()}</div><p>${escapeHtml(p.body)}</p>`;
+            postsEl.appendChild(div);
+        });
+        document.getElementById('lastUpdated').textContent=new Date().toLocaleString();
+    }
+
+    function loadGuests(){return JSON.parse(localStorage.getItem(GUEST_KEY)||"[]");}
+    function saveGuests(g){localStorage.setItem(GUEST_KEY,JSON.stringify(g));}
+    function renderGuests(){
+        const el=document.getElementById('guestList'); const guests=loadGuests();
+        if(!guests.length){el.innerHTML="<div style='color:#ffbfbf;font-size:13px;'>no messages yet</div>";return;}
+        el.innerHTML=''; guests.slice().reverse().forEach(g=>{
+            const d=document.createElement('div'); d.className='guest-entry';
+            d.innerHTML=`<div class="by">${escapeHtml(g.name)} • ${new Date(g.date).toLocaleString()}</div><div>${escapeHtml(g.msg)}</div>`;
+            el.appendChild(d);
+        });
+    }
+
+    function checkContentAllowed(t){return !bannedPatterns.some(p=>t.toLowerCase().includes(p));}
+
+    let isLoggedIn=false;
+    document.getElementById('loginBtn').onclick=()=>{if(prompt("password?")===PASSWORD){isLoggedIn=true;document.getElementById('adminPanel').style.display='block';}};
+    document.getElementById('newPostBtn').onclick=()=>{if(!isLoggedIn)alert("login first");else document.getElementById('adminPanel').style.display='block';};
+    document.getElementById('cancelPost').onclick=()=>{document.getElementById('adminPanel').style.display='none';};
+    document.getElementById('submitPost').onclick=()=>{
+        if(!isLoggedIn)return;
+        const title=document.getElementById('title').value,body=document.getElementById('body').value;
+        if(!title&& !body)return;
+        if(!checkContentAllowed(title+body))return alert("blocked content");
+        const posts=loadPosts();posts.push({title,body,date:new Date().toISOString()});savePosts(posts);renderPosts();
+        document.getElementById('adminPanel').style.display='none';
+    };
+
+    document.getElementById('viewAllBtn').onclick=()=>renderPosts();
+    document.getElementById('clearLocalBtn').onclick=()=>{localStorage.removeItem(SITE_KEY);renderPosts();};
+
+    document.getElementById('guestSubmit').onclick=()=>{
+        const name=document.getElementById('guestName').value||'anon',msg=document.getElementById('guestMsg').value;
+        if(!msg)return; if(!checkContentAllowed(name+msg))return alert("blocked");
+        const g=loadGuests();g.push({name,msg,date:new Date().toISOString()});saveGuests(g);renderGuests();
+        document.getElementById('guestName').value='';document.getElementById('guestMsg').value='';
+    };
+    document.getElementById('clearGuests').onclick=()=>{localStorage.removeItem(GUEST_KEY);renderGuests();};
+
+    visitorIncrement();renderPosts();renderGuests();
+</script>
+</body>
+</html>
